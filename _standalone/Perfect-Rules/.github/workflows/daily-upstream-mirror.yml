@@ -1,0 +1,40 @@
+name: Daily Upstream Mirror
+
+on:
+  schedule:
+    # 每天 10:17 (UTC+8) = 02:17 UTC
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-upstream-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout own repo
+        uses: actions/checkout@v4
+
+      - name: Mirror https://github.com/n0de-sudo/Perfect-Rules.git
+        run: |
+          git clone --depth 1 https://github.com/n0de-sudo/Perfect-Rules.git "$RUNNER_TEMP/upstream"
+          rm -rf "$RUNNER_TEMP/upstream/.git" "$RUNNER_TEMP/upstream/.github"
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
+          cp -a "$RUNNER_TEMP/upstream/." ./
+
+      - name: Commit changes if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: daily mirror https://github.com/n0de-sudo/Perfect-Rules.git ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No upstream changes today."
+          fi
