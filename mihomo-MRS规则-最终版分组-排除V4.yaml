@@ -140,7 +140,7 @@ FakeIPText: &FakeIPText {type: http, behavior: domain, interval: 86400, format: 
 # ===== 订阅（移植自「最终版通用配置文件-仅核心可用」）=====
 proxy-providers:
   我的节点:
-    url: 'https://s.youyun666.site/link/LG4ffzMW5HdQJhzX?clash=1'
+    url: '填写机场订阅'
     <<: *NodeParam
     path: './proxy_provider/Providers.yaml'
 
