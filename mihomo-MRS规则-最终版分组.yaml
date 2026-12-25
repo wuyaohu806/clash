@@ -143,7 +143,7 @@ proxy-providers:
     <<: *NodeParam
     path: './proxy_provider/Providers.yaml'
 
-# ===== 策略组（14 组：5 地区自动 + 9 服务选择，移植自最终版并补 代码托管 组）=====
+# ===== 策略组（15 组：5 地区自动 + 9 服务选择，移植自最终版并补 代码托管 组）=====
 proxy-groups:
   # 5 个地区自动测速组
   - {name: 香港节点, <<: *UrlTest, filter: *FilterHK, icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png'}
@@ -163,7 +163,9 @@ proxy-groups:
   - {name: 油管, type: select, proxies: [日本节点, 新加坡节点, 香港节点, 美国节点, 台湾节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png'}
   - {name: 海外抖音, type: select, proxies: [美国节点, 台湾节点, 日本节点, 香港节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png'}
   - {name: 国外社交媒体, type: select, proxies: [美国节点, 日本节点, 香港节点, 台湾节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitter.png'}
-  - {name: 最终兜底, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, DIRECT, REJECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png'}
+  - {name: 最终兜底, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, 手动选择, DIRECT, REJECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png'}
+  # 手动选择组：可在面板直接点选任意订阅节点或地区自动组
+  - {name: 手动选择, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, 新加坡节点, DIRECT, REJECT], use: [我的节点], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png'}
 
 # ===== 全 MRS/text 规则集（29 个，保留自「mihomo-仅自动版」，仅替换为最终版锚点）=====
 rule-providers:
