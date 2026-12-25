@@ -36,6 +36,14 @@ jobs:
           cp -a "$RUNNER_TEMP/Rabbit-Spec-Clash/." Rabbit-Spec-Clash/
           rm -rf Rabbit-Spec-Clash/.git
 
+      - name: Mirror n0de-sudo/Perfect-Rules
+        run: |
+          git clone --depth 1 https://github.com/n0de-sudo/Perfect-Rules.git "$RUNNER_TEMP/Perfect-Rules"
+          rm -rf Perfect-Rules
+          mkdir -p Perfect-Rules
+          cp -a "$RUNNER_TEMP/Perfect-Rules/." Perfect-Rules/
+          rm -rf Perfect-Rules/.git
+
       - name: Commit changes if any
         run: |
           git config user.name "github-actions[bot]"

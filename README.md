@@ -9,6 +9,7 @@
 ## 上游完整镜像（每日自动同步）
 - `qichiyuhub-rule/`：镜像 https://github.com/qichiyuhub/rule
 - `Rabbit-Spec-Clash/`：镜像 https://github.com/Rabbit-Spec/Clash
+- `Perfect-Rules/`：镜像 https://github.com/n0de-sudo/Perfect-Rules
 
 每日 10:17（UTC+8）由 `.github/workflows/daily-upstream-mirror.yml` 自动拉取上游并推送变更；也可在 Actions 页面手动触发 `Run workflow`。
 
