@@ -5,9 +5,9 @@
 #   订阅(我的节点 + path)、策略组(5 地区自动 + 服务选择，含 代码托管)、低内存参数。
 # 适配：DNS 的 #默认代理 → #最终兜底；规则目标组名映射到最终版 14 组（含代码托管），保证引用闭合。
 # 【测速】https://www.gstatic.com/generate_204，间隔 900 秒(15 分钟)
-# 【订阅】https://s.youyun666.site/link/LG4ffzMW5HdQJhzX?clash=1
+# 【订阅】占位符模板，真实订阅地址请在客户端侧注入，勿写入公开仓库
 #   排除 V3/V4/SSR/回家页 → 19 个 V2 vmess
-# 【面板】0.0.0.0:9090 密码 wuyaohu806；mixed-port 7892；allow-lan true
+# 【面板】0.0.0.0:9090 密码请自行设置；mixed-port 7892；allow-lan true
 # 【适用】Nikki 仅核心(core_only=1) / 普通模式、OpenClash、Clash Verge、Clash Mi；需 mihomo ≥1.19.x
 
 port: 7890
@@ -36,7 +36,7 @@ skip-auth-prefixes:
   - 192.168.0.0/16
 
 external-controller: 0.0.0.0:9090
-secret: 'wuyaohu806'
+secret: 'YOUR_PANEL_PASSWORD'
 external-ui: ui
 external-ui-name: zashboard
 external-ui-url: 'https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip'
