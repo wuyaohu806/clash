@@ -9,10 +9,10 @@
 **安全说明**：公开模板不含真实订阅，`proxy-providers.我的节点.url` 为占位符「填写机场订阅」，请在客户端侧注入自己的订阅。
 
 ## 客户端侧注入方法
-- **OpenClash**：覆写模块填 `EN_KEY1` 为真实订阅，见 `OpenClash覆写模块-本地注入订阅.conf`。
-- **Nikki**：混入文件注入订阅，见 `Nikki/` 文件夹说明图解。
-- **Clash Verge**：导入模板链接后，右键配置 → 扩展脚本，粘贴注入订阅的 JS 脚本，见 `ClashVerge/` 文件夹。
-- **ClashMi**：核心设置 → 覆写 → 添加 JS 脚本注入订阅，再在编辑配置里选该脚本，见 `ClashMi/` 文件夹。
+- **OpenClash**：覆写模块填 `EN_KEY1` 为真实订阅，见 [OpenClash覆写模块-本地注入订阅.conf](OpenClash%E8%A6%86%E5%86%99%E6%A8%A1%E5%9D%97-%E6%9C%AC%E5%9C%B0%E6%B3%A8%E5%85%A5%E8%AE%A2%E9%98%85.conf)。
+- **Nikki**：混入文件注入订阅，见 [Nikki 文件夹](Nikki/)。
+- **Clash Verge**：导入模板链接后，右键配置 → 扩展脚本，粘贴注入订阅的 JS 脚本，见 [ClashVerge 文件夹](ClashVerge/)。
+- **ClashMi**：核心设置 → 覆写 → 添加 JS 脚本注入订阅，再在编辑配置里选该脚本，见 [ClashMi 文件夹](ClashMi/)。
 
 注入脚本内容（把占位符换成自己的订阅）：
 ```js
