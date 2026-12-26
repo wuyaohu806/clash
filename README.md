@@ -26,3 +26,32 @@ function main(config) {
 - https://github.com/wuyaohu806/qichiyuhub-rule ← https://github.com/qichiyuhub/rule
 - https://github.com/wuyaohu806/Rabbit-Spec-Clash ← https://github.com/Rabbit-Spec/Clash
 - https://github.com/wuyaohu806/Perfect-Rules ← https://github.com/n0de-sudo/Perfect-Rules
+
+## 各软件使用教程
+
+### Nikki（路由器）
+1. 配置文件 → 订阅 → 添加模板链接，名称英文，更新下载
+2. 混入配置 → 启用混入文件，保存并应用
+3. 编辑器 → 用于混入的文件，粘贴 `Nikki/Nikki混入-本地注入订阅.yaml`，占位符换自己的订阅
+4. 插件配置 → 选择该订阅 → 保存并应用
+
+### OpenClash（路由器）
+1. 覆写设置 → 覆写模块 → 添加模块，链接填模块 raw 地址
+2. 环境变量 `EN_KEY1` 填真实订阅，启用模块
+3. 选择生成的配置文件启动
+
+### ClashMi（手机/电脑）
+1. 我的配置 → 添加配置链接，粘贴模板链接
+2. 核心设置 → 覆写 → 添加 JS 脚本：
+```js
+function main(config) {
+  config["proxy-providers"]["我的节点"].url = "自己的机场订阅";
+  return config;
+}
+```
+3. 编辑配置 → 核心覆写选该脚本，保存连接
+
+### Clash Verge（电脑）
+1. 订阅 → 新建 → 类型远程，粘贴模板链接保存
+2. 右键配置 → 扩展脚本，粘贴上面 JS 脚本，占位符换自己的订阅
+3. 启用配置，开 TUN 或系统代理
