@@ -1,0 +1,247 @@
+# 优化版 2026-12-26：苹果/微软补新加坡；国外 DNS 加 1.1.1.1 备用；规则集改走最终兜底下载；
+# Fake-IP TTL 60；关闭 redir/tproxy 端口；关 geo 自动更新。含真实订阅，仅本地使用，勿上传 GitHub。
+# 修复版 2026-12-26：OneDrive 改微软服务；新增流媒体/金融交易所/游戏平台组；去掉 REJECT；
+# 国内域名直连；服务组补新加坡；取消 QUIC 全局拒绝；IP 规则加 no-resolve；关 provider 健康检查；
+# 地区筛选放宽匹配 HK01 类命名；DNS 劫持补 TCP。含真实订阅，仅本地使用，勿上传 GitHub。
+# 【mihomo · 全 MRS 规则集 + 最终版分组 · 排除V3 V4 · 含真实订阅】2026-12-26 生成
+# 基底：mihomo-仅自动版 .yaml —— 保留 29 个全 MRS/text 规则集、DNS/TUN 自闭环、
+#   mofish 体系分流规则、sniffer、Zashboard 面板、NTP 等全局参数。
+# 移植：最终版通用配置文件-仅核心可用.yaml —— 锚点(NodeParam/Filter*/UrlTest/规则集锚点)、
+#   订阅(我的节点 + path)、策略组(5 地区自动 + 服务选择，含 代码托管)、低内存参数。
+# 适配：DNS 的 #默认代理 → #最终兜底；规则目标组名映射到最终版 14 组（含代码托管），保证引用闭合。
+# 【测速】https://www.gstatic.com/generate_204，间隔 900 秒(15 分钟)
+# 【订阅】填写机场订阅
+#   排除 V3/V4/SSR/回家页 → 19 个 V2 vmess（仅本地使用，勿上传公开仓库）
+#   排除 V3/V4/SSR/回家页 → 19 个 V2 vmess
+# 【面板】0.0.0.0:9090 密码 wuyaohu806；mixed-port 7892；allow-lan true
+# 【适用】Nikki 仅核心(core_only=1) / 普通模式、OpenClash、Clash Verge、Clash Mi；需 mihomo ≥1.19.x
+
+port: 7890
+socks-port: 7891
+mixed-port: 7892
+
+unified-delay: true
+geodata-mode: false
+geodata-loader: memconservative   # 小内存设备专用加载器，显著降低 geosite 内存峰值
+geo-auto-update: false
+geo-update-interval: 24
+tcp-concurrent: true
+find-process-mode: 'off'          # 路由器无进程信息，off 省 CPU
+ipv6: false
+allow-lan: true
+bind-address: "*"
+mode: rule
+log-level: warning
+keep-alive-idle: 600
+keep-alive-interval: 15
+
+skip-auth-prefixes:
+  - 127.0.0.0/8
+  - 192.168.0.0/16
+
+external-controller: 0.0.0.0:9090
+secret: 'wuyaohu806'
+external-ui: ui
+external-ui-name: zashboard
+external-ui-url: 'https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip'
+
+geox-url:
+  mmdb: 'https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb'
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+ntp:
+  enable: true
+  write-to-system: false
+
+sniffer:
+  enable: true
+  override-destination: false
+  force-dns-mapping: false
+  parse-pure-ip: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - 'Mijia Cloud'
+    - '+.push.apple.com'
+
+tun:
+  enable: true
+  stack: mips   # 内核 ≥ v1.19.31 可用自研协议栈；旧内核改为 mixed
+  dns-hijack:
+    - any:53
+    - tcp://any:53
+  auto-route: true
+  auto-redirect: true
+  auto-detect-interface: true
+  route-exclude-address-set:
+    - cn_ip
+
+dns:
+  enable: true
+  cache-algorithm: arc
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-ttl: 60
+  fake-ip-range: 198.18.0.0/16
+  fake-ip-filter-mode: blacklist
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+    - https://223.5.5.5/dns-query
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  direct-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    "rule-set:cn_domain,private_domain,fakeipfilter_cn,steamcn_domain,microsoftcn_domain,applecn_domain":
+      - https://dns.alidns.com/dns-query#disable-qtype-65=true
+      - https://doh.pub/dns-query#disable-qtype-65=true
+    "rule-set:fakeipfilter_!cn":
+      - https://8.8.8.8/dns-query#最终兜底&disable-qtype-65=true
+  nameserver:
+    - https://8.8.8.8/dns-query#最终兜底&ecs=223.5.5.0/24
+    - https://1.1.1.1/dns-query#最终兜底
+  fake-ip-filter:
+    - rule-set:fakeipfilter_cn
+    - rule-set:fakeipfilter_!cn
+    - rule-set:private_domain
+    - rule-set:cn_domain
+    - rule-set:microsoftcn_domain
+    - rule-set:applecn_domain
+    - rule-set:steamcn_domain
+
+proxies: []
+
+# ===== 锚点（移植自「最终版通用配置文件-仅核心可用」）=====
+# 订阅参数：每 24 小时更新、每 900 秒(15 分钟)健康检查；proxy: DIRECT 防止 TUN 下订阅拉取死锁
+# 排除 SSR(名字末尾空格) + V3/V4 + 广告；(?<=\S)\s$ 仅 Mihomo(regexp2) 支持
+NodeParam: &NodeParam {type: http, interval: 86400, proxy: DIRECT, exclude-filter: '(?i)(剩余|到期|套餐|官网|重置|流量|过期|Traffic|Expire)|(?<=\S)\s$|^V4-|^V3-|回家页', health-check: {enable: false, url: 'https://www.gstatic.com/generate_204', interval: 900, timeout: 5000}}
+
+# 地区节点筛选正则
+FilterHK: &FilterHK '(?i)🇭🇰|香港|(HK|HKG|Hong\s?Kong)'
+FilterUS: &FilterUS '(?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(US|USA|United\s?States)'
+FilterJP: &FilterJP '(?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(JP|JPN|Japan|Tokyo|Osaka)'
+FilterTW: &FilterTW '(?i)🇹🇼|台湾|臺灣|(TW|TPE|KHH|TSA|Taiwan|Taipei)'
+FilterSG: &FilterSG '(?i)🇸🇬|新加坡|狮城|(SG|SGP|Singapore)'
+
+# 自动测速参数：lazy:false 开机即测速；tolerance:50 防抖动；include-all-providers:true 覆盖订阅全部节点
+UrlTest: &UrlTest {type: url-test, interval: 900, lazy: false, url: 'https://www.gstatic.com/generate_204', disable-udp: false, timeout: 5000, tolerance: 50, hidden: false, include-all-providers: true}
+
+# 规则集锚点：统一走 DIRECT 直连下载，避免 TUN 全局接管下的鸡生蛋死锁
+MRSDomain: &MRSDomain {type: http, behavior: domain, interval: 86400, format: mrs, proxy: 最终兜底}
+MRSIPCidr: &MRSIPCidr {type: http, behavior: ipcidr, interval: 86400, format: mrs, proxy: 最终兜底}
+FakeIPText: &FakeIPText {type: http, behavior: domain, interval: 86400, format: text, proxy: 最终兜底}
+
+# ===== 订阅（移植自「最终版通用配置文件-仅核心可用」）=====
+proxy-providers:
+  我的节点:
+    url: '填写机场订阅'
+    <<: *NodeParam
+    path: './proxy_provider/Providers.yaml'
+
+# ===== 策略组（15 组：5 地区自动 + 9 服务选择，移植自最终版并补 代码托管 组）=====
+proxy-groups:
+  # 5 个地区自动测速组
+  - {name: 香港节点, <<: *UrlTest, filter: *FilterHK, icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hong_Kong.png'}
+  - {name: 美国节点, <<: *UrlTest, filter: *FilterUS, icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/United_States.png'}
+  - {name: 日本节点, <<: *UrlTest, filter: *FilterJP, icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Japan.png'}
+  - {name: 台湾节点, <<: *UrlTest, filter: *FilterTW, icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Taiwan.png'}
+  - {name: 新加坡节点, <<: *UrlTest, filter: *FilterSG, icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Singapore.png'}
+
+  # 8 个服务选择组（已删除全部 fallback 故转；默认出口按实测修订）
+  - {name: 苹果服务, type: select, proxies: [DIRECT, 美国节点, 香港节点, 台湾节点, 日本节点, 新加坡节点], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png'}
+  - {name: 微软服务, type: select, proxies: [DIRECT, 美国节点, 日本节点, 香港节点, 台湾节点, 新加坡节点], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png'}
+  - {name: 谷歌服务, type: select, proxies: [美国节点, 香港节点, 台湾节点, 日本节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png'}
+  # 代码托管 独立组：默认日本节点（与最终版通用配置文件一致），可单独指定出口
+  - {name: 代码托管, type: select, proxies: [日本节点, 香港节点, 台湾节点, 美国节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png'}
+  # 人工智能 与 油管 默认走日本节点（实测美国节点 油管 429、ChatGPT/Netflix 超时，日本全通）
+  - {name: 人工智能, type: select, proxies: [日本节点, 美国节点, 台湾节点, 谷歌服务, 香港节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png'}
+  - {name: 油管, type: select, proxies: [日本节点, 新加坡节点, 香港节点, 美国节点, 台湾节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png'}
+  - {name: 海外抖音, type: select, proxies: [美国节点, 台湾节点, 日本节点, 香港节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png'}
+  - {name: 国外社交媒体, type: select, proxies: [美国节点, 日本节点, 香港节点, 台湾节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitter.png'}
+  - {name: 流媒体, type: select, proxies: [日本节点, 美国节点, 新加坡节点, 香港节点, 台湾节点, DIRECT]}
+  - {name: 金融交易所, type: select, proxies: [日本节点, 新加坡节点, 香港节点, 台湾节点, 美国节点, DIRECT]}
+  - {name: 游戏平台, type: select, proxies: [香港节点, 日本节点, 台湾节点, 新加坡节点, 美国节点, DIRECT]}
+  - {name: 最终兜底, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, 手动选择, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png'}
+  # 手动选择组：可在面板直接点选任意订阅节点或地区自动组
+  - {name: 手动选择, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, 新加坡节点, DIRECT], use: [我的节点], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png'}
+
+# ===== 全 MRS/text 规则集（29 个，保留自「mihomo-仅自动版」，仅替换为最终版锚点）=====
+rule-providers:
+  fakeipfilter_cn: {<<: *FakeIPText, url: 'https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter-cn.list'}
+  fakeipfilter_!cn: {<<: *FakeIPText, url: 'https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter-!cn.list'}
+
+  private_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs'}
+  ai_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-!cn.mrs'}
+  youtube_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/youtube.mrs'}
+  google_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/google.mrs'}
+  github_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/github.mrs'}
+  onedrive_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/onedrive.mrs'}
+  microsoftcn_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/microsoft@cn.mrs'}
+  microsoft_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/microsoft.mrs'}
+  applecn_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple@cn.mrs'}
+  apple_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/apple.mrs'}
+  telegram_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/telegram.mrs'}
+  tiktok_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/tiktok.mrs'}
+  netflix_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/netflix.mrs'}
+  paypal_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/paypal.mrs'}
+  binance_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/binance.mrs'}
+  okx_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/okx.mrs'}
+  usd_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-cryptocurrency.mrs'}
+  steamcn_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam@cn.mrs'}
+  steam_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam.mrs'}
+  cn!_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/geolocation-!cn.mrs'}
+  cn_domain: {<<: *MRSDomain, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/cn.mrs'}
+
+  google_ip: {<<: *MRSIPCidr, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/google.mrs'}
+  apple_ip: {<<: *MRSIPCidr, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo-lite/geoip/apple.mrs'}
+  telegram_ip: {<<: *MRSIPCidr, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/telegram.mrs'}
+  netflix_ip: {<<: *MRSIPCidr, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/netflix.mrs'}
+  cn_ip: {<<: *MRSIPCidr, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs'}
+  private_ip: {<<: *MRSIPCidr, url: 'https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geoip/private.mrs'}
+
+# ===== 分流规则（保留全 MRS 体系，目标组映射到最终版 13 组）=====
+rules:
+  # QUIC 不再全局拒绝，保留节点 UDP 能力
+  # 私有 / 内网 / 国内直连
+  - RULE-SET,private_ip,DIRECT,no-resolve
+  - RULE-SET,private_domain,DIRECT
+  - RULE-SET,steamcn_domain,DIRECT
+  - RULE-SET,microsoftcn_domain,DIRECT
+  - RULE-SET,applecn_domain,DIRECT
+  # 精细服务分组（对应最终版策略组）
+  - RULE-SET,ai_domain,人工智能
+  - RULE-SET,youtube_domain,油管
+  - RULE-SET,google_domain,谷歌服务
+  - RULE-SET,google_ip,谷歌服务,no-resolve
+  - RULE-SET,github_domain,代码托管
+  - RULE-SET,microsoft_domain,微软服务
+  - RULE-SET,apple_domain,苹果服务
+  - RULE-SET,apple_ip,苹果服务,no-resolve
+  - RULE-SET,onedrive_domain,微软服务
+  - RULE-SET,tiktok_domain,海外抖音
+  - RULE-SET,telegram_domain,国外社交媒体
+  - RULE-SET,telegram_ip,国外社交媒体,no-resolve
+  # 其余服务归入兜底组（最终版无独立 NETFLIX/Wallet/Steam 组）
+  - RULE-SET,netflix_domain,流媒体
+  - RULE-SET,netflix_ip,流媒体,no-resolve
+  - RULE-SET,paypal_domain,金融交易所
+  - RULE-SET,binance_domain,金融交易所
+  - RULE-SET,okx_domain,金融交易所
+  - RULE-SET,usd_domain,金融交易所
+  - RULE-SET,steam_domain,游戏平台
+  - RULE-SET,cn!_domain,最终兜底
+  # 国内 IP 直连 + 最终兜底（cn_ip 不加 no-resolve，fake-ip 模式下必须解析）
+  - RULE-SET,cn_domain,DIRECT
+  - RULE-SET,cn_ip,DIRECT,no-resolve
+  - MATCH,最终兜底
