@@ -11,7 +11,7 @@
 #   订阅(我的节点 + path)、策略组(5 地区自动 + 服务选择，含 代码托管)、低内存参数。
 # 适配：DNS 的 #默认代理 → #最终兜底；规则目标组名映射到最终版 14 组（含代码托管），保证引用闭合。
 # 【测速】https://www.gstatic.com/generate_204，间隔 900 秒(15 分钟)
-# 【订阅】填写机场订阅
+# 【订阅】https://s.youyun666.site/link/LG4ffzMW5HdQJhzX?clash=1
 #   排除 V3/V4/SSR/回家页 → 19 个 V2 vmess（仅本地使用，勿上传公开仓库）
 #   排除 V3/V4/SSR/回家页 → 19 个 V2 vmess
 # 【面板】0.0.0.0:9090 密码 wuyaohu806；mixed-port 7892；allow-lan true
@@ -136,7 +136,7 @@ FilterTW: &FilterTW '(?i)🇹🇼|台湾|臺灣|(TW|TPE|KHH|TSA|Taiwan|Taipei)'
 FilterSG: &FilterSG '(?i)🇸🇬|新加坡|狮城|(SG|SGP|Singapore)'
 
 # 自动测速参数：lazy:false 开机即测速；tolerance:50 防抖动；include-all-providers:true 覆盖订阅全部节点
-UrlTest: &UrlTest {type: url-test, interval: 900, lazy: false, url: 'https://www.gstatic.com/generate_204', disable-udp: false, timeout: 5000, tolerance: 50, hidden: false, include-all-providers: true}
+UrlTest: &UrlTest {type: select, interval: 900, lazy: false, url: 'https://www.gstatic.com/generate_204', disable-udp: false, timeout: 5000, tolerance: 50, hidden: false, include-all-providers: true}
 
 # 规则集锚点：统一走 DIRECT 直连下载，避免 TUN 全局接管下的鸡生蛋死锁
 MRSDomain: &MRSDomain {type: http, behavior: domain, interval: 86400, format: mrs, proxy: 最终兜底}
@@ -146,7 +146,7 @@ FakeIPText: &FakeIPText {type: http, behavior: domain, interval: 86400, format: 
 # ===== 订阅（移植自「最终版通用配置文件-仅核心可用」）=====
 proxy-providers:
   我的节点:
-    url: '填写机场订阅'
+    url: 'https://s.youyun666.site/link/LG4ffzMW5HdQJhzX?clash=1'
     <<: *NodeParam
     path: './proxy_provider/Providers.yaml'
 
@@ -174,6 +174,7 @@ proxy-groups:
   - {name: 金融交易所, type: select, proxies: [日本节点, 新加坡节点, 香港节点, 台湾节点, 美国节点, DIRECT]}
   - {name: 游戏平台, type: select, proxies: [香港节点, 日本节点, 台湾节点, 新加坡节点, 美国节点, DIRECT]}
   - {name: 最终兜底, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, 手动选择, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png'}
+  - {name: Meta服务, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, 新加坡节点, 手动选择], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Facebook.png'}
   # 手动选择组：可在面板直接点选任意订阅节点或地区自动组
   - {name: 手动选择, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, 新加坡节点, DIRECT], use: [我的节点], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png'}
 
@@ -213,7 +214,15 @@ rule-providers:
 
 # ===== 分流规则（保留全 MRS 体系，目标组映射到最终版 13 组）=====
 rules:
-  - DOMAIN-SUFFIX,muse.ai,香港节点
+  - DOMAIN-SUFFIX,muse.ai,Meta服务
+  - DOMAIN-SUFFIX,facebook.com,Meta服务
+  - DOMAIN-SUFFIX,meta.com,Meta服务
+  - DOMAIN-SUFFIX,instagram.com,Meta服务
+  - DOMAIN-SUFFIX,whatsapp.com,Meta服务
+  - DOMAIN-SUFFIX,messenger.com,Meta服务
+  - DOMAIN-SUFFIX,threads.net,Meta服务
+  - DOMAIN-SUFFIX,meta.ai,Meta服务
+  - DOMAIN-SUFFIX,fbcdn.net,Meta服务
   # QUIC 不再全局拒绝，保留节点 UDP 能力
   # 私有 / 内网 / 国内直连
   - RULE-SET,private_ip,DIRECT,no-resolve
