@@ -161,19 +161,19 @@ proxy-groups:
   # 8 个服务选择组（已删除全部 fallback 故转；默认出口按实测修订）
   - {name: 苹果服务, type: select, proxies: [DIRECT, 美国节点, 香港节点, 台湾节点, 日本节点, 新加坡节点], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Apple.png'}
   - {name: 微软服务, type: select, proxies: [DIRECT, 美国节点, 日本节点, 香港节点, 台湾节点, 新加坡节点], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Microsoft.png'}
-  - {name: 谷歌服务, type: select, proxies: [美国节点, 香港节点, 台湾节点, 日本节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png'}
+  - {name: 谷歌服务, type: select, proxies: [香港节点, 美国节点, 台湾节点, 日本节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Google_Search.png'}
   # 代码托管 独立组：默认日本节点（与最终版通用配置文件一致），可单独指定出口
   - {name: 代码托管, type: select, proxies: [日本节点, 香港节点, 台湾节点, 美国节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/GitHub.png'}
   # 人工智能 与 油管 默认走日本节点（实测美国节点 油管 429、ChatGPT/Netflix 超时，日本全通）
-  - {name: 人工智能, type: select, proxies: [日本节点, 美国节点, 台湾节点, 谷歌服务, 香港节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png'}
-  - {name: 油管, type: select, proxies: [日本节点, 新加坡节点, 香港节点, 美国节点, 台湾节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png'}
+  - {name: 人工智能, type: select, proxies: [台湾节点, 日本节点, 美国节点, 谷歌服务, 香港节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/ChatGPT.png'}
+  - {name: 油管, type: select, proxies: [美国节点, 日本节点, 新加坡节点, 香港节点, 台湾节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/YouTube.png'}
   - {name: 海外抖音, type: select, proxies: [美国节点, 台湾节点, 日本节点, 香港节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/TikTok.png'}
   - {name: 国外社交媒体, type: select, proxies: [美国节点, 日本节点, 香港节点, 台湾节点, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitter.png'}
-  - {name: 流媒体, type: select, proxies: [日本节点, 美国节点, 新加坡节点, 香港节点, 台湾节点, DIRECT]}
+  - {name: 流媒体, type: select, proxies: [美国节点, 日本节点, 新加坡节点, 香港节点, 台湾节点, DIRECT]}
   - {name: 金融交易所, type: select, proxies: [日本节点, 新加坡节点, 香港节点, 台湾节点, 美国节点, DIRECT]}
   - {name: 游戏平台, type: select, proxies: [香港节点, 日本节点, 台湾节点, 新加坡节点, 美国节点, DIRECT]}
   - {name: 最终兜底, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, 手动选择, 新加坡节点, DIRECT], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Final.png'}
-  - {name: Meta服务, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, 新加坡节点, 手动选择], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Facebook.png'}
+  - {name: Meta服务, type: select, proxies: [香港节点, 日本节点, 美国节点, 台湾节点, 新加坡节点, 手动选择], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Facebook.png'}
   # 手动选择组：可在面板直接点选任意订阅节点或地区自动组
   - {name: 手动选择, type: select, proxies: [日本节点, 美国节点, 香港节点, 台湾节点, 新加坡节点, DIRECT], use: [我的节点], icon: 'https://fastly.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Global.png'}
 
