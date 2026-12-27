@@ -213,6 +213,7 @@ rule-providers:
 
 # ===== 分流规则（保留全 MRS 体系，目标组映射到最终版 13 组）=====
 rules:
+  - DOMAIN-SUFFIX,muse.ai,香港节点
   # QUIC 不再全局拒绝，保留节点 UDP 能力
   # 私有 / 内网 / 国内直连
   - RULE-SET,private_ip,DIRECT,no-resolve
