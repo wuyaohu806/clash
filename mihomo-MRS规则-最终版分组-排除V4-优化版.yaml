@@ -126,7 +126,7 @@ proxies: []
 # ===== 锚点（移植自「最终版通用配置文件-仅核心可用」）=====
 # 订阅参数：每 24 小时更新、每 900 秒(15 分钟)健康检查；proxy: DIRECT 防止 TUN 下订阅拉取死锁
 # 排除 SSR(名字末尾空格) + V3/V4 + 广告；(?<=\S)\s$ 仅 Mihomo(regexp2) 支持
-NodeParam: &NodeParam {type: http, interval: 86400, proxy: DIRECT, exclude-filter: '(?i)(剩余|到期|套餐|官网|重置|流量|过期|Traffic|Expire)|(?<=\S)\s$|^V4-|回家页', health-check: {enable: false, url: 'https://www.gstatic.com/generate_204', interval: 900, timeout: 5000}}
+NodeParam: &NodeParam {type: http, interval: 86400, proxy: DIRECT, exclude-filter: '(?i)(剩余|到期|套餐|官网|重置|流量|过期|Traffic|Expire)|(?<=\S)\s$|^V4-|回家页', health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 300, timeout: 5000}}
 
 # 地区节点筛选正则
 FilterHK: &FilterHK '(?i)🇭🇰|香港|(HK|HKG|Hong\s?Kong)'
@@ -136,7 +136,7 @@ FilterTW: &FilterTW '(?i)🇹🇼|台湾|臺灣|(TW|TPE|KHH|TSA|Taiwan|Taipei)'
 FilterSG: &FilterSG '(?i)🇸🇬|新加坡|狮城|(SG|SGP|Singapore)'
 
 # 自动测速参数：lazy:false 开机即测速；tolerance:50 防抖动；include-all-providers:true 覆盖订阅全部节点
-UrlTest: &UrlTest {type: select, interval: 900, lazy: false, url: 'https://www.gstatic.com/generate_204', disable-udp: false, timeout: 5000, tolerance: 50, hidden: false, include-all-providers: true}
+UrlTest: &UrlTest {type: url-test, interval: 300, lazy: false, url: 'https://www.gstatic.com/generate_204', disable-udp: false, timeout: 5000, tolerance: 100, hidden: false, include-all-providers: true}
 
 # 规则集锚点：统一走 DIRECT 直连下载，避免 TUN 全局接管下的鸡生蛋死锁
 MRSDomain: &MRSDomain {type: http, behavior: domain, interval: 86400, format: mrs, proxy: 最终兜底}
