@@ -125,7 +125,7 @@ proxies: []
 # ===== 锚点（移植自「最终版通用配置文件-仅核心可用」）=====
 # 订阅参数：每 24 小时更新、每 900 秒(15 分钟)健康检查；proxy: DIRECT 防止 TUN 下订阅拉取死锁
 # 排除 SSR(名字末尾空格) + V3/V4 + 广告；(?<=\S)\s$ 仅 Mihomo(regexp2) 支持
-NodeParam: &NodeParam {type: http, interval: 86400, proxy: DIRECT, exclude-filter: '(?i)(剩余|到期|套餐|官网|重置|流量|过期|Traffic|Expire)|(?<=\S)\s$|^V4-|^V3-|回家页', health-check: {enable: true, url: 'https://www.gstatic.com/generate_204', interval: 900, timeout: 5000}}
+NodeParam: &NodeParam {type: http, interval: 86400, proxy: DIRECT, exclude-filter: '(?i)(剩余|到期|套餐|官网|重置|流量|过期|Traffic|Expire)|(?<=\S)\s$|^V4-|^V3-|回家页', health-check: {enable: false, url: 'https://www.gstatic.com/generate_204', interval: 900, timeout: 5000}}
 
 # 地区节点筛选正则
 FilterHK: &FilterHK '(?i)🇭🇰|香港|(HK|HKG|Hong\s?Kong)'
